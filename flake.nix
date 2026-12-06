@@ -6,6 +6,7 @@
     #nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-25.05";
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
     textfox.url = "github:adriankarlen/textfox";
+    foundryvtt.url = "github:reckenrode/nix-foundryvtt";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -13,7 +14,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, spicetify-nix, home-manager, ... }@inputs:
+  outputs = { self, nixpkgs, spicetify-nix, home-manager, foundryvtt, ... }@inputs:
   let
     system = "x86_64-linux";
     pkgs = nixpkgs.legacyPackages.${system};
@@ -36,6 +37,7 @@
         specialArgs = { inherit inputs ; };
         modules = [
           ./hosts/astra/configuration.nix
+	  ./modules/foundry.nix
         ];
       };
       umbra = nixpkgs.lib.nixosSystem {

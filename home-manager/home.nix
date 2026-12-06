@@ -5,7 +5,7 @@
   # manage.
   home.username = "spectra";
   home.homeDirectory = "/home/spectra";
-  home.stateVersion = "25.05"; 
+  home.stateVersion = "26.05"; 
 
   nixpkgs.config.allowUnfree = true;
 
@@ -16,11 +16,17 @@
 
   # The home.packages option allows you to install Nix packages into your
   # environment.
-  
+
+  programs.firefox = {
+  enable = true;
+  configPath = "/home/spectra/.config/mozilla/firefox";
+  };
+
   textfox = {
     enable = true;
     profiles = ["default"];
   };
+
   services.mpd = {
     enable = true;
     musicDirectory = "~/Music";
